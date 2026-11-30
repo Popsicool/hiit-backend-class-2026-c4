@@ -64,6 +64,7 @@ class SingleProductView(generics.GenericAPIView):
         product = self.get_queryset()
         serializer = self.serializer_class(product)
         return Response(data=serializer.data, status=200)
+    
     def patch(self, request, id):
         product = self.get_queryset()
         if product.seller != request.user:
@@ -72,6 +73,7 @@ class SingleProductView(generics.GenericAPIView):
         serializer.is_valid(raise_exception=True)
         serializer.save()
         return Response(data=serializer.data, status=200)
+    
     def delete(self, request, id):
         product = self.get_queryset()
         if product.seller != request.user:
